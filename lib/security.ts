@@ -30,13 +30,16 @@ export function clientIp(req: Request) {
   );
 }
 
+/** Treats "www.example.com" and "example.com" as the same site. */
+const bareHost = (h: string) => h.toLowerCase().replace(/^www\./, "");
+
 /** Rejects cross-site form posts (CSRF): the browser's Origin must match the host it posted to. */
 export function sameOrigin(req: Request) {
   const origin = req.headers.get("origin");
   if (!origin) return req.headers.get("sec-fetch-site") !== "cross-site";
   try {
-    const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
-    return new URL(origin).host === host;
+    const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "";
+    return bareHost(new URL(origin).host) === bareHost(host);
   } catch {
     return false;
   }
