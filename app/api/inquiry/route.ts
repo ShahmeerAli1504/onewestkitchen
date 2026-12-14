@@ -7,8 +7,7 @@ export const runtime = "nodejs";
 
 /**
  * Large-order / catering inquiries, emailed to the restaurant through Gmail SMTP.
- * If GMAIL_USER / GMAIL_APP_PASSWORD aren't set, this returns 501 and the form opens
- * the customer's email app with the request pre-filled instead.
+ * If GMAIL_USER / GMAIL_APP_PASSWORD aren't set, this returns 501 and the form shows an error.
  */
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const EMAIL_RE = /^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[^\s@<>()",;:\\]{2,}$/;
@@ -19,7 +18,7 @@ export async function POST(req: Request) {
   if (!rateLimit(`inquiry:${clientIp(req)}`, 5, 15 * 60_000)) {
     return NextResponse.json({ error: "Too many requests. Please try again later or email us directly." }, { status: 429 });
   }
-  if (!mailConfigured()) return NextResponse.json({ error: "Email service not configured" }, { status: 501 });
+  if (!mailConfigured()) return NextResponse.json({ error: "We couldn't send your request right now." }, { status: 501 });
   if (!req.headers.get("content-type")?.includes("application/json")) {
     return NextResponse.json({ error: "Invalid request" }, { status: 415 });
   }

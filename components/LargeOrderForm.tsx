@@ -7,30 +7,11 @@ import { restaurant } from "@/lib/data";
 
 const ORDER_TYPES = ["Corporate / office lunch", "Catering for an event", "Large pickup order", "Other"];
 
-type Status = "idle" | "sending" | "sent" | "mailto" | "error";
+type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
   "mt-2 w-full rounded-2xl border border-offwhite/15 bg-offwhite/[0.04] px-4 py-3.5 text-offwhite placeholder:text-offwhite/35 outline-none transition focus:border-flame focus:bg-offwhite/[0.07]";
 const label = "text-xs font-bold uppercase tracking-[0.18em] text-offwhite/60";
-
-function buildEmail(d: Record<string, string>) {
-  const lines = [
-    `Name: ${d.name}`,
-    d.company && `Company / organization: ${d.company}`,
-    `Email: ${d.email}`,
-    d.phone && `Phone: ${d.phone}`,
-    `Type of order: ${d.orderType}`,
-    d.date && `Date needed: ${d.date}${d.time ? ` at ${d.time}` : ""}`,
-    d.headcount && `Number of people: ${d.headcount}`,
-    "",
-    "What we'd like to order:",
-    d.details,
-  ].filter((l) => l !== undefined && l !== "") as string[];
-  return {
-    subject: `Large order inquiry — ${d.company || d.name}${d.date ? ` (${d.date})` : ""}`,
-    body: lines.join("\n"),
-  };
-}
 
 export default function LargeOrderForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -48,13 +29,6 @@ export default function LargeOrderForm() {
       if (res.ok) {
         setStatus("sent");
         form.reset();
-        return;
-      }
-      if (res.status === 501 || res.status === 502) {
-        // Email service not configured (501) or failing (502): hand the inquiry to the customer's email app, ready to send.
-        const { subject, body } = buildEmail(d);
-        window.location.href = `mailto:${restaurant.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        setStatus("mailto");
         return;
       }
       const j = await res.json().catch(() => ({}));
@@ -197,12 +171,6 @@ export default function LargeOrderForm() {
                   </button>
                 </div>
 
-                {status === "mailto" && (
-                  <p className="md:col-span-2 rounded-2xl border border-gold/40 bg-gold/10 p-4 text-sm text-cream" role="status">
-                    Your email app should now be open with your request filled in. Just press <b>Send</b>. If nothing opened, email us at{" "}
-                    <a href={`mailto:${restaurant.email}`} className="font-bold underline">{restaurant.email}</a>.
-                  </p>
-                )}
                 {status === "error" && (
                   <p className="md:col-span-2 rounded-2xl border border-burnt/50 bg-burnt/15 p-4 text-sm text-cream" role="alert">
                     {error}{" "}
