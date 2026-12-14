@@ -69,7 +69,9 @@ export async function POST(req: Request) {
       text,
     });
   } catch (err) {
-    console.error("Inquiry email failed:", err instanceof Error ? err.message : err);
+    const e = err as { code?: string; responseCode?: number; message?: string };
+    // e.g. EAUTH 535 = Gmail rejected GMAIL_USER / GMAIL_APP_PASSWORD (wrong, revoked, or 2-Step Verification off)
+    console.error("Inquiry email failed:", e?.code, e?.responseCode, e?.message ?? err);
     return NextResponse.json({ error: "We couldn't send your request right now." }, { status: 502 });
   }
   return NextResponse.json({ ok: true });

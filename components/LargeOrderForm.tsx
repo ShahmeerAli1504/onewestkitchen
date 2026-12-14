@@ -50,8 +50,8 @@ export default function LargeOrderForm() {
         form.reset();
         return;
       }
-      if (res.status === 501) {
-        // No email service configured yet: hand the inquiry to the customer's email app, ready to send.
+      if (res.status === 501 || res.status === 502) {
+        // Email service not configured (501) or failing (502): hand the inquiry to the customer's email app, ready to send.
         const { subject, body } = buildEmail(d);
         window.location.href = `mailto:${restaurant.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         setStatus("mailto");
