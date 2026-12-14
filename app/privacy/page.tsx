@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { restaurant } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy",
+  description: "How the One West Kitchen website handles your information: no accounts, no payments on this site, minimal analytics, and large-order requests sent only to our restaurant inbox.",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -18,6 +23,11 @@ export default function PrivacyPage() {
       <p>
         We may use privacy-friendly analytics (Vercel Analytics and, if enabled, Google Analytics) to understand which pages are visited. These tools collect
         aggregated information such as pages viewed, device type and approximate region.
+      </p>
+      <h2>Large-order requests</h2>
+      <p>
+        If you send a large-order or catering request, the details you enter (name, email, optional phone and company, and your order) are emailed to our restaurant
+        inbox through Google&apos;s Gmail service so we can reply to you. We use them only to answer your request and do not sell or share them.
       </p>
       <h2>Online ordering</h2>
       <p>

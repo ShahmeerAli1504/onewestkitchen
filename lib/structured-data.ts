@@ -1,4 +1,5 @@
 import { menu, restaurant } from "./data";
+import { faqs } from "./faq";
 import { siteUrl } from "./site";
 
 const DAY_MAP: Record<string, string> = {
@@ -18,6 +19,8 @@ export function restaurantSchema() {
     "@type": ["Restaurant", "LocalBusiness"],
     "@id": `${siteUrl}/#restaurant`,
     name: r.name,
+    description:
+      "Locally owned downtown Reno restaurant serving American comfort food and Peruvian-inspired specialties to go or for dine-in: beef saltado, smash burgers, Philly cheesesteaks, umami bowls, pasta and loaded smashed fries.",
     slogan: r.slogan,
     url: siteUrl,
     image: [`${siteUrl}/og.jpg`, `${siteUrl}/gallery/storefront-night.webp`],
@@ -48,6 +51,12 @@ export function restaurantSchema() {
       })),
     openingHours: r.hours.filter((h) => h.open).map((h) => `${DAY_MAP[h.day]} ${h.open}-${h.close}`),
     acceptsReservations: false,
+    areaServed: { "@type": "City", name: "Reno, Nevada" },
+    amenityFeature: [
+      { "@type": "LocationFeatureSpecification", name: "Takeout", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Dine-in seating", value: true },
+      { "@type": "LocationFeatureSpecification", name: "Walk-up window", value: true },
+    ],
     hasMenu: `${siteUrl}/menu`,
     potentialAction: { "@type": "OrderAction", target: r.links.order },
     sameAs: [r.links.instagram, r.links.facebook, r.links.tiktok, r.links.yelp],
@@ -55,6 +64,44 @@ export function restaurantSchema() {
     aggregateRating: r.ratings.google.verified
       ? { "@type": "AggregateRating", ratingValue: r.ratings.google.value, reviewCount: r.ratings.google.count }
       : undefined,
+  };
+}
+
+export function websiteSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    url: siteUrl,
+    name: restaurant.name,
+    inLanguage: "en-US",
+    publisher: { "@id": `${siteUrl}/#restaurant` },
+  };
+}
+
+export function faqSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${siteUrl}/#faq`,
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+export function breadcrumbSchema(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [{ name: "Home", path: "/" }, ...items].map((it, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: it.name,
+      item: `${siteUrl}${it.path === "/" ? "/" : it.path}`,
+    })),
   };
 }
 

@@ -6,18 +6,24 @@ import FinalCTA from "@/components/FinalCTA";
 import Reveal from "@/components/Reveal";
 import AutoVideo from "@/components/AutoVideo";
 import story from "@/data/story.json";
+import JsonLd from "@/components/JsonLd";
+import { pageMeta } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Our Story — Chef Walter Caceres",
   description: "Meet chef-owner Walter Caceres and the story behind One West Kitchen, a locally owned downtown Reno restaurant established in 2026.",
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
+
+const crumbs = <JsonLd data={breadcrumbSchema([{ name: "Our Story", path: "/about" }])} />;
 
 export default function AboutPage() {
   return (
     <>
       <PageHero eyebrow="Our Story" title="Quality food." accent="Lasting experiences." image="/gallery/interior-stairs.webp" />
       <ChefStory full />
+      {crumbs}
       <section className="bg-char py-28">
         <Reveal className="container-x grid gap-6 md:grid-cols-3">
           {story.values.map((v, i) => (

@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/LegalPage";
 import { restaurant } from "@/lib/data";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Accessibility Statement", alternates: { canonical: "/accessibility" } };
+export const metadata: Metadata = pageMeta({
+  title: "Accessibility Statement",
+  description: "One West Kitchen aims for WCAG 2.2 AA so everyone can browse our menu and order easily. Tell us if anything on the site gets in your way.",
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   return (

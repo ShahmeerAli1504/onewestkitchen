@@ -12,6 +12,9 @@ import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
 import PromiseBand from "@/components/Promise";
 import LargeOrderForm from "@/components/LargeOrderForm";
+import FAQ from "@/components/FAQ";
+import JsonLd from "@/components/JsonLd";
+import { faqSchema } from "@/lib/structured-data";
 
 export const revalidate = 21600;
 
@@ -39,7 +42,9 @@ export default function HomePage() {
       <Reviews />
       <LargeOrderForm />
       <LocationHours />
+      <FAQ />
       <FinalCTA />
+      <JsonLd data={faqSchema()} />
     </>
   );
 }

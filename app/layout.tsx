@@ -10,7 +10,7 @@ import MobileOrderBar from "@/components/MobileOrderBar";
 import CartDrawer from "@/components/CartDrawer";
 import JsonLd from "@/components/JsonLd";
 import HideOnAdmin from "@/components/HideOnAdmin";
-import { restaurantSchema } from "@/lib/structured-data";
+import { restaurantSchema, websiteSchema } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site";
 
 const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--font-anton", display: "swap" });
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | One West Kitchen Reno",
   },
   description:
-    "One West Kitchen serves restaurant-quality food to go in downtown Reno's Riverwalk District: beef saltado, smash burgers, Philly cheesesteaks, shrimp alfredo and loaded smashed fries. Order pickup online or grab a seat inside.",
+    "Restaurant-quality food to go in downtown Reno: beef saltado, smash burgers, Philly cheesesteaks and loaded smashed fries. Order pickup online or dine in.",
   keywords: [
     "One West Kitchen Reno",
     "restaurants in downtown Reno",
@@ -57,10 +57,28 @@ export const metadata: Metadata = {
     description: "American comfort food & Peruvian-inspired specialties. Proudly serving the 775.",
     images: ["/og.jpg"],
   },
-  robots: { index: true, follow: true },
-  verification: process.env.GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  applicationName: "One West Kitchen",
+  authors: [{ name: "One West Kitchen", url: siteUrl }],
+  creator: "One West Kitchen",
+  publisher: "One West Kitchen",
+  category: "restaurant",
+  formatDetection: { telephone: true, address: true, email: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
+  other: {
+    // Local SEO: where the restaurant is.
+    "geo.region": "US-NV",
+    "geo.placename": "Reno",
+    "geo.position": "39.52449;-119.81957",
+    ICBM: "39.52449, -119.81957",
+  },
 };
 
 export const viewport: Viewport = {
@@ -69,7 +87,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// Only accept a real GA4 ID, since it is written into an inline script.
+const GA_ID = /^G-[A-Z0-9]{4,20}$/.test(process.env.NEXT_PUBLIC_GA_ID ?? "") ? process.env.NEXT_PUBLIC_GA_ID : undefined;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -92,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </Providers>
         <div className="grain" aria-hidden="true" />
         <JsonLd data={restaurantSchema()} />
+        <JsonLd data={websiteSchema()} />
         <Analytics />
         {GA_ID ? (
           <>

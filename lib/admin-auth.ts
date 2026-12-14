@@ -26,9 +26,14 @@ export async function verifyToken(secret: string | undefined, token: string | un
   return diff === 0;
 }
 
-export function safeEqual(a: string, b: string) {
-  if (a.length !== b.length) return false;
+// Compares fixed-length digests so neither the content nor the length of the password leaks through timing.
+export async function safeEqual(a: string, b: string) {
+  const [x, y] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b)),
+  ]);
+  const ua = new Uint8Array(x), ub = new Uint8Array(y);
   let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  for (let i = 0; i < ua.length; i++) diff |= ua[i] ^ ub[i];
   return diff === 0;
 }
