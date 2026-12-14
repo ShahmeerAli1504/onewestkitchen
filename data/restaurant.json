@@ -55,9 +55,9 @@
     "yelp": { "count": 23 }
   },
   "announcement": {
-    "enabled": true,
-    "text": "Special of the week: Italian Sandwich Combo — $16 + tax, with fries & a canned soda.",
-    "link": "/menu#daily-specials"
+    "enabled": false,
+    "text": "",
+    "link": "/menu"
   },
   "settings": {
     "showPrices": true,

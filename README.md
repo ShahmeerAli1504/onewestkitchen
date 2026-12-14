@@ -61,7 +61,6 @@ All order buttons go to the DoorDash pickup page (`links.order`). The menu's "or
 - [ ] Gallery: is the chicken saltado on the menu (or a special)? Who is in the storefront selfie (`storefront-open.webp`)? Confirm we can feature him.
 - [ ] Google rating (4.8 / 31) — then set `ratings.google.verified: true` to publish it in structured data.
 - [ ] `data/story.json` — chef story draft.
-- [ ] Weekly special (Italian Sandwich Combo $16 + tax) — still current?
 - [ ] Hero photos for Saltado, Burger, Philly, Alfredo and Loaded fries are styled commercial images; swap for kitchen photos when available.
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the final domain; submit `/sitemap.xml` in Google Search Console.
 

@@ -2,11 +2,6 @@
   "_comment": "Single source of truth for the menu. Edit here and redeploy. price: number in USD or null to hide. Prices are DoorDash pickup prices and need restaurant approval before launch.",
   "categories": [
     {
-      "id": "daily-specials",
-      "name": "Daily Specials",
-      "blurb": "Updated by Walter every week — follow @onewestkitchen for the latest."
-    },
-    {
       "id": "appetizers",
       "name": "Appetizers & Sides"
     },
@@ -51,21 +46,6 @@
     }
   ],
   "items": [
-    {
-      "id": "italian-sandwich-combo",
-      "name": "Italian Sandwich Combo",
-      "category": "daily-specials",
-      "description": "Special of the week — our Italian sandwich with a side of fries and a canned soda.",
-      "price": 16,
-      "priceNote": "+ tax",
-      "image": "/menu/italian-sandwich-combo.webp",
-      "imageAlt": "Chef Walter holding an Italian sandwich combo with fries in a checkered basket",
-      "imagePosition": "50% 50%",
-      "featured": true,
-      "popular": false,
-      "available": true,
-      "orderOnline": false
-    },
     {
       "id": "smashed-fries",
       "name": "Smashed Fries",
