@@ -62,7 +62,7 @@
   "settings": {
     "showPrices": true,
     "priceNote": "Prices shown are current DoorDash pickup prices and may differ in store. Pending restaurant approval.",
-    "demoCartEnabled": true
+    "demoCartEnabled": false
   },
   "credits": { "name": "Nexora Digital", "url": "https://www.nexoradigital.live" }
 }
