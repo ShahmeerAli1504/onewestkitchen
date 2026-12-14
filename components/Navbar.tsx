@@ -33,8 +33,6 @@ export default function Navbar() {
     else window.__lenis?.start();
   }, [open]);
 
-  if (pathname.startsWith("/admin")) return null;
-
   const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
   return (

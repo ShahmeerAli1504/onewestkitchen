@@ -41,12 +41,6 @@ Add the environment variables from `.env.example` (at minimum `NEXT_PUBLIC_SITE_
 - `available: false` shows a **Sold Out** overlay.
 - Holiday hours only affect the live open/closed badge when `"confirmed": true`.
 
-### Owner dashboard (`/admin`)
-
-Set `ADMIN_PASSWORD` and `ADMIN_SESSION_SECRET` (e.g. `openssl rand -hex 32`) in Vercel. The dashboard is protected by middleware **and** a server-side check, uses an HTTP-only signed cookie, and is `noindex`.
-It edits menu items, prices, sold-out, specials, hours, holiday hours, announcement and links, then exports `menu.json` / `restaurant.json`. Upload those to `data/` on GitHub and Vercel redeploys.
-(Vercel's filesystem is read-only, so instant publishing needs a database — Supabase is the planned next step.)
-
 ### Live Google reviews
 
 Set `GOOGLE_PLACES_API_KEY` + `GOOGLE_PLACE_ID` to pull reviews from the official Places API (cached 6 h). Without them the section shows the rating and links to Google/Yelp. No reviews are ever generated.
@@ -74,11 +68,11 @@ All order buttons go to the DoorDash pickup page (`links.order`). The menu's "or
 ## Structure
 
 ```
-app/            pages (home, menu, about, gallery, contact, privacy, accessibility, admin) + sitemap/robots
+app/            pages (home, menu, about, gallery, contact, privacy, accessibility) + sitemap/robots/llms.txt
 components/     CinematicHero, FloatingIngredients, SignatureDishes, InteractiveMenu, MenuCard, ChefStory,
                 FoodGallery, Reviews, LocationHours, FinalCTA, Navbar, MobileOrderBar, LoadingScreen, Footer …
 data/           all editable content (JSON)
-lib/            data access, business hours (Pacific Time), ordering, structured data, admin auth
+lib/            data access, business hours (Pacific Time), ordering, structured data, SEO, Gmail mailer, security helpers
 public/         branding, hero cutouts, menu photos, gallery, videos, og.jpg
 ```
 

@@ -9,7 +9,6 @@ import Footer from "@/components/Footer";
 import MobileOrderBar from "@/components/MobileOrderBar";
 import CartDrawer from "@/components/CartDrawer";
 import JsonLd from "@/components/JsonLd";
-import HideOnAdmin from "@/components/HideOnAdmin";
 import { restaurantSchema, websiteSchema } from "@/lib/structured-data";
 import { siteUrl } from "@/lib/site";
 
@@ -103,9 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <Navbar />
           <main id="main">{children}</main>
-          <HideOnAdmin>
-            <Footer />
-          </HideOnAdmin>
+          <Footer />
           <MobileOrderBar />
           <CartDrawer />
         </Providers>

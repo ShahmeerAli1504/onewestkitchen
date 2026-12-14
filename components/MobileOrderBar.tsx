@@ -1,13 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { Phone, UtensilsCrossed } from "lucide-react";
 import { restaurant } from "@/lib/data";
 
 export default function MobileOrderBar() {
-  const pathname = usePathname();
-  if (pathname.startsWith("/admin")) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 border-t border-offwhite/10 bg-char/90 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl md:hidden">
       <div className="flex items-center gap-2">

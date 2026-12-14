@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/lib/site";
 
-const PRIVATE = ["/admin", "/api/"];
+const PRIVATE = ["/api/"];
 
 // Search engines and AI answer engines (ChatGPT, Claude, Perplexity, Gemini, Copilot…)
 // are explicitly welcome so the restaurant shows up in AI answers too.

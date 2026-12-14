@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for the menu. Edit here (or export from /admin) and redeploy. price: number in USD or null to hide. Prices are DoorDash pickup prices and need restaurant approval before launch.",
+  "_comment": "Single source of truth for the menu. Edit here and redeploy. price: number in USD or null to hide. Prices are DoorDash pickup prices and need restaurant approval before launch.",
   "categories": [
     {
       "id": "daily-specials",
