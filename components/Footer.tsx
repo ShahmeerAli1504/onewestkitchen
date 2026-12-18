@@ -89,9 +89,10 @@ export default function Footer() {
           <Link href="/privacy" className="hover:text-offwhite">Privacy Policy</Link> ·{" "}
           <Link href="/accessibility" className="hover:text-offwhite">Accessibility</Link>
         </p>
-        <p>
-          Website designed and developed by{" "}
-          <a href={restaurant.credits.url} target="_blank" rel="noopener" className="font-bold text-offwhite/80 hover:text-flame">
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          Website designed and developed by
+          <a href={restaurant.credits.url} target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-bold text-offwhite/80 hover:text-flame">
+            <Image src="/branding/nexora-logo.png" alt="" width={510} height={512} sizes="24px" className="h-6 w-6" />
             {restaurant.credits.name}
           </a>
         </p>
